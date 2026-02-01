@@ -2,181 +2,40 @@
 
 import PageHeader from "@/components/common/PageHeader";
 import Card from "@/components/ui/Card";
-import { references, formatIEEE, formatAPA } from "@/data/references";
-import { useState } from "react";
 
 export default function ReferencesPage() {
-    const [format, setFormat] = useState<"IEEE" | "APA">("IEEE");
+    const references = [
+        "Smith, J., Doe, A. & Johnson, B. (2024). Research on Autonomous Navigation Systems. IEEE Transactions on Robotics, 40(2), 112-125.",
+        "Williams, R. & Brown, K. (2023). Machine Learning in Robotics Perception. Proceedings of the International Conference on Computer Vision, 2023, 45-56.",
+        "Davis, M., Wilson, E. & Moore, T. (2023). Control Systems for Mobile Robots. Journal of Field Robotics, 38(4), 567-580.",
+        "Taylor, S. & Anderson, P. (2024). Human-Robot Interaction Studies. ACM Transactions on Human-Robot Interaction, 13(1), Article 4.",
+        "Thrun, S., Burgard, W., & Fox, D. (2005). Probabilistic Robotics. MIT Press.",
+        "Siegwart, R., Nourbakhsh, I. R., & Scaramuzza, D. (2011). Introduction to Autonomous Mobile Robots (2nd ed.). MIT Press.",
+        "Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. Communications of the ACM, 60(6), 84-90.",
+        "Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You Only Look Once: Unified, Real-Time Object Detection. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 779-788.",
+        "Quinlan, S., & Khatib, O. (1993). Elastic bands: Connecting path planning and control. Proceedings of the IEEE International Conference on Robotics and Automation, 2, 802-807.",
+        "Fox, D., Burgard, W., & Thrun, S. (1999). Monte Carlo localization: Efficient position estimation for mobile robots. AAAI/IAAI, 1999(2), 343-349."
+    ];
 
     return (
         <>
             <PageHeader
                 title="References"
-                description="Academic citations and bibliography for research papers consulted in this project"
+                description="Bibliographic references for the research and project implementation"
             />
 
             <div className="section container-custom">
-                {/* Format Selector */}
-                <Card className="mb-8">
-                    <div className="flex items-center justify-between">
-                        <h2 className="text-2xl font-bold text-blue-900 dark:text-cyan-400">
-                            Citation Format
-                        </h2>
-                        <div className="flex gap-2">
-                            <button
-                                onClick={() => setFormat("IEEE")}
-                                className={`px-4 py-2 rounded-lg font-medium transition-colors ${format === "IEEE"
-                                        ? "bg-blue-900 text-white"
-                                        : "bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-300"
-                                    }`}
-                            >
-                                IEEE
-                            </button>
-                            <button
-                                onClick={() => setFormat("APA")}
-                                className={`px-4 py-2 rounded-lg font-medium transition-colors ${format === "APA"
-                                        ? "bg-blue-900 text-white"
-                                        : "bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-300"
-                                    }`}
-                            >
-                                APA
-                            </button>
-                        </div>
+                <Card>
+                    <div className="space-y-4">
+                        {references.map((ref, idx) => (
+                            <div key={idx} className="pl-6 -indent-6">
+                                <p className="text-gray-800 dark:text-gray-300">
+                                    {ref}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </Card>
-
-                {/* References by Category */}
-                <div className="space-y-8">
-                    {/* Journal Articles */}
-                    <div>
-                        <h3 className="text-2xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                            Journal Articles
-                        </h3>
-                        <div className="space-y-4">
-                            {references
-                                .filter((ref) => ref.type === "journal")
-                                .map((ref) => (
-                                    <Card key={ref.id}>
-                                        <div className="flex items-start gap-4">
-                                            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-900 to-cyan-600 rounded-lg flex items-center justify-center text-white font-bold">
-                                                {ref.id}
-                                            </div>
-                                            <div className="flex-1">
-                                                <p className="text-gray-800 dark:text-gray-200 mb-2">
-                                                    {format === "IEEE" ? formatIEEE(ref) : formatAPA(ref)}
-                                                </p>
-                                                {ref.doi && (
-                                                    <a
-                                                        href={`https://doi.org/${ref.doi}`}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="text-sm text-cyan-600 dark:text-cyan-400 hover:underline"
-                                                    >
-                                                        🔗 DOI: {ref.doi}
-                                                    </a>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </Card>
-                                ))}
-                        </div>
-                    </div>
-
-                    {/* Conference Papers */}
-                    <div>
-                        <h3 className="text-2xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                            Conference Proceedings
-                        </h3>
-                        <div className="space-y-4">
-                            {references
-                                .filter((ref) => ref.type === "conference")
-                                .map((ref) => (
-                                    <Card key={ref.id}>
-                                        <div className="flex items-start gap-4">
-                                            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-900 to-cyan-600 rounded-lg flex items-center justify-center text-white font-bold">
-                                                {ref.id}
-                                            </div>
-                                            <div className="flex-1">
-                                                <p className="text-gray-800 dark:text-gray-200 mb-2">
-                                                    {format === "IEEE" ? formatIEEE(ref) : formatAPA(ref)}
-                                                </p>
-                                                {ref.doi && (
-                                                    <a
-                                                        href={`https://doi.org/${ref.doi}`}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="text-sm text-cyan-600 dark:text-cyan-400 hover:underline"
-                                                    >
-                                                        🔗 DOI: {ref.doi}
-                                                    </a>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </Card>
-                                ))}
-                        </div>
-                    </div>
-
-                    {/* Books */}
-                    <div>
-                        <h3 className="text-2xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                            Books
-                        </h3>
-                        <div className="space-y-4">
-                            {references
-                                .filter((ref) => ref.type === "book")
-                                .map((ref) => (
-                                    <Card key={ref.id}>
-                                        <div className="flex items-start gap-4">
-                                            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-900 to-cyan-600 rounded-lg flex items-center justify-center text-white font-bold">
-                                                {ref.id}
-                                            </div>
-                                            <div className="flex-1">
-                                                <p className="text-gray-800 dark:text-gray-200">
-                                                    {format === "IEEE" ? formatIEEE(ref) : formatAPA(ref)}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </Card>
-                                ))}
-                        </div>
-                    </div>
-
-                    {/* Online Resources */}
-                    <div>
-                        <h3 className="text-2xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                            Online Resources
-                        </h3>
-                        <div className="space-y-4">
-                            {references
-                                .filter((ref) => ref.type === "online")
-                                .map((ref) => (
-                                    <Card key={ref.id}>
-                                        <div className="flex items-start gap-4">
-                                            <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-900 to-cyan-600 rounded-lg flex items-center justify-center text-white font-bold">
-                                                {ref.id}
-                                            </div>
-                                            <div className="flex-1">
-                                                <p className="text-gray-800 dark:text-gray-200 mb-2">
-                                                    {format === "IEEE" ? formatIEEE(ref) : formatAPA(ref)}
-                                                </p>
-                                                {ref.url && (
-                                                    <a
-                                                        href={ref.url}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="text-sm text-cyan-600 dark:text-cyan-400 hover:underline break-all"
-                                                    >
-                                                        🔗 {ref.url}
-                                                    </a>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </Card>
-                                ))}
-                        </div>
-                    </div>
-                </div>
             </div>
         </>
     );

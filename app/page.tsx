@@ -9,10 +9,10 @@ export default function LandingPage() {
         <div className="text-center px-4">
           {/* Title */}
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-2xl fade-in">
-            Autonomous Robotics
+            RoboX
           </h1>
           <h2 className="text-2xl md:text-4xl font-light text-cyan-300 mb-8 drop-shadow-lg fade-in">
-            Research & Innovation
+            Autonomous Desk Assistant
           </h2>
 
           {/* Description */}

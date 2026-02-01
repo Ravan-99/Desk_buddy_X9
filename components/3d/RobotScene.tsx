@@ -18,7 +18,7 @@ export default function RobotScene() {
             {/* 3D Scene */}
             <Suspense fallback={null}>
                 <RobotModel />
-                <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+                <Stars radius={100} depth={50} count={1000} factor={4} saturation={0} fade speed={1} />
             </Suspense>
 
             {/* Camera Controls */}

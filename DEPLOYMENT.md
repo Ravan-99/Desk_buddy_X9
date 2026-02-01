@@ -10,17 +10,36 @@ This guide covers deploying your Next.js robotics website to Netlify.
 
 ## Deployment Steps
 
-### 1. Prepare Your Repository
+### Method 1: Manual Deployment (No GitHub Required)
 
-Ensure your code is committed and pushed to GitHub:
+Use the Netlify CLI to deploy directly from your computer.
 
-```bash
-git add .
-git commit -m "Ready for deployment"
-git push origin main
-```
+1.  **Install Netlify CLI**
+    ```bash
+    npm install -g netlify-cli
+    ```
 
-### 2. Connect to Netlify
+2.  **Build Your Project**
+    ```bash
+    npm run build
+    ```
+
+3.  **Login to Netlify**
+    ```bash
+    netlify login
+    ```
+    This will open your browser to authenticate.
+
+4.  **Deploy**
+    ```bash
+    netlify deploy --prod
+    ```
+    - Select: **Create & configure a new site**
+    - Team: Your team
+    - Site name: (Leave blank for random, or type a name)
+    - **Publish directory**: Type `.next` (Important!)
+
+### Method 2: GitHub (Optional)
 
 1. Go to [https://netlify.com](https://netlify.com)
 2. Click "Add new site" → "Import an existing project"
