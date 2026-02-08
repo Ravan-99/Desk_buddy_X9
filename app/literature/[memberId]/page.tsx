@@ -1,22 +1,23 @@
+"use client";
+
+import { use, useState } from "react";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/common/PageHeader";
 import Card from "@/components/ui/Card";
 import { member1Papers, member2Papers, member3Papers, member4Papers } from "@/data/literatureMemberData";
-import Link from "next/link";
-import { FaFileExcel } from "react-icons/fa"; // You might need to install react-icons or use an SVG
+import { FaFileExcel } from "react-icons/fa";
 
 // Map member IDs to data
 const memberData = {
-    member1: { name: "Member 1", papers: member1Papers },
-    member2: { name: "Member 2", papers: member2Papers },
-    member3: { name: "Member 3", papers: member3Papers },
-    member4: { name: "Member 4", papers: member4Papers },
+    member1: { name: "Prince Chowdhury", papers: member1Papers },
+    member2: { name: "Hasanul Banna Arafat", papers: member2Papers },
+    member3: { name: "Tanjina Akter Limo", papers: member3Papers },
+    member4: { name: "Aisha Haque", papers: member4Papers },
 };
 
-type Params = Promise<{ memberId: string }>;
-
-export default async function MemberLiteraturePage({ params }: { params: Params }) {
-    const { memberId } = await params;
+export default function MemberLiteraturePage({ params }: { params: Promise<{ memberId: string }> }) {
+    const { memberId } = use(params);
+    const [expandedId, setExpandedId] = useState<number | null>(null);
 
     const data = memberData[memberId as keyof typeof memberData];
 
@@ -27,63 +28,74 @@ export default async function MemberLiteraturePage({ params }: { params: Params 
     return (
         <>
             <PageHeader
-                title={`Literature Review: ${data.name}`}
+                title="Literature Review"
                 description={`Research papers reviewed by ${data.name}`}
-            />
+            >
+                <a
+                    href="https://docs.google.com/spreadsheets/d/1vi5YLbXMSTXZO4Hus0ZoGNT3ZYhEgUL6ilyJtmOgIFs/edit?gid=0#gid=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors font-medium shadow-sm"
+                >
+                    <FaFileExcel className="w-5 h-5" />
+                    View in Google Sheets
+                </a>
+            </PageHeader>
 
             <div className="section container-custom">
-                {/* Header with Google Sheets Link */}
-                <div className="flex flex-col md:flex-row justify-between items-center mb-8 bg-blue-50 dark:bg-slate-800 p-6 rounded-lg border border-blue-100 dark:border-slate-700">
-                    <h2 className="text-2xl font-bold text-blue-900 dark:text-cyan-400 mb-4 md:mb-0">
-                        Review Summary
-                    </h2>
-                    <a
-                        href="https://docs.google.com/spreadsheets" // Replace with actual link
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors font-medium shadow-sm"
-                    >
-                        {/* Simple SVG icon for Sheets since react-icons might not be installed */}
-                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                        </svg>
-                        View in Google Sheets
-                    </a>
-                </div>
-
-                <div className="space-y-6">
+                <div className="space-y-4">
                     {data.papers.map((paper) => (
-                        <Card key={paper.id} className="border-l-4 border-blue-500 hover:border-blue-600 transition-all">
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                                {paper.title}
-                            </h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-2 italic">
-                                {paper.authors} ({paper.year}) - {paper.publication}
-                            </p>
-
-                            <div className="mt-4 grid md:grid-cols-2 gap-4">
-                                <div>
-                                    <h4 className="font-semibold text-gray-800 dark:text-gray-200 text-sm mb-1">
-                                        Summary
-                                    </h4>
-                                    <p className="text-sm text-gray-700 dark:text-gray-300">
-                                        {paper.summary}
-                                    </p>
+                        <Card key={paper.id} className="cursor-pointer" hover={false}>
+                            <div onClick={() => setExpandedId(expandedId === paper.id ? null : paper.id)}>
+                                <div className="flex justify-between items-start">
+                                    <div className="flex-1">
+                                        <h3 className="font-bold text-gray-900 dark:text-white mb-1">
+                                            [{paper.id}] {paper.title}
+                                        </h3>
+                                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                                            {paper.authors} ({paper.year})
+                                        </p>
+                                        <p className="text-sm italic text-cyan-700 dark:text-cyan-400 mb-2">
+                                            {paper.journal}
+                                        </p>
+                                        <p className="text-xs text-gray-500 dark:text-gray-500">
+                                            DOI: {paper.doi}
+                                        </p>
+                                    </div>
+                                    <button className="text-blue-900 dark:text-cyan-400 ml-4 font-bold text-lg">
+                                        {expandedId === paper.id ? "−" : "+"}
+                                    </button>
                                 </div>
-                                <div>
-                                    <h4 className="font-semibold text-gray-800 dark:text-gray-200 text-sm mb-1">
-                                        Key Findings
-                                    </h4>
-                                    <p className="text-sm text-gray-700 dark:text-gray-300">
-                                        {paper.keyFindings}
-                                    </p>
-                                </div>
-                            </div>
 
-                            <div className="mt-4 pt-4 border-t border-gray-100 dark:border-slate-700">
-                                <span className="text-sm font-semibold text-cyan-700 dark:text-cyan-400">
-                                    Relevance: <span className="font-normal text-gray-700 dark:text-gray-300">{paper.relevance}</span>
-                                </span>
+                                {expandedId === paper.id && (
+                                    <div className="mt-4 pt-4 border-t border-gray-200 dark:border-slate-700 animate-in fade-in duration-300">
+                                        <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Summary</h4>
+                                        <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
+                                            {paper.summary}
+                                        </p>
+
+                                        <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Key Findings</h4>
+                                        <ul className="list-disc list-inside space-y-1 text-sm text-gray-700 dark:text-gray-300 mb-4">
+                                            {paper.keyFindings.map((finding, idx) => (
+                                                <li key={idx}>{finding}</li>
+                                            ))}
+                                        </ul>
+
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-xs font-semibold text-gray-600 dark:text-gray-400">
+                                                Relevance:
+                                            </span>
+                                            <span
+                                                className={`text-xs font-bold px-2 py-0.5 rounded ${paper.relevance.startsWith("High")
+                                                    ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                                                    : "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
+                                                    }`}
+                                            >
+                                                {paper.relevance}
+                                            </span>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         </Card>
                     ))}

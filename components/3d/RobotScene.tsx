@@ -8,7 +8,7 @@ import RobotModel from "./RobotModel";
 export default function RobotScene() {
     return (
         <Canvas className="w-full h-full">
-            <PerspectiveCamera makeDefault position={[0, 0, 5]} />
+            <PerspectiveCamera makeDefault position={[0, 1, 6.5]} />
 
             {/* Lighting */}
             <ambientLight intensity={0.5} />

@@ -5,6 +5,7 @@ import Card from "@/components/ui/Card";
 import Table from "@/components/ui/Table";
 import { literatureReview, comparisonTable } from "@/data/literature";
 import { useState } from "react";
+import { FaFileExcel } from "react-icons/fa";
 
 export default function LiteraturePage() {
     const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -29,7 +30,17 @@ export default function LiteraturePage() {
             <PageHeader
                 title="Literature Review"
                 description="Comprehensive review of relevant research in robotics, AI, and control systems"
-            />
+            >
+                <a
+                    href="https://docs.google.com/spreadsheets/d/1vi5YLbXMSTXZO4Hus0ZoGNT3ZYhEgUL6ilyJtmOgIFs/edit?gid=0#gid=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors font-medium shadow-sm"
+                >
+                    <FaFileExcel className="w-5 h-5" />
+                    View in Google Sheets
+                </a>
+            </PageHeader>
 
             <div className="section container-custom">
                 {/* Introduction */}
@@ -95,8 +106,8 @@ export default function LiteraturePage() {
                                                     </span>
                                                     <span
                                                         className={`text-xs font-bold ${paper.relevance.startsWith("High")
-                                                                ? "text-green-600"
-                                                                : "text-orange-600"
+                                                            ? "text-green-600"
+                                                            : "text-orange-600"
                                                             }`}
                                                     >
                                                         {paper.relevance}

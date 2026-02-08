@@ -100,11 +100,36 @@
 }
 
 @layer components {
+  .navbar-pill {
+    @apply bg-white/20 dark:bg-white/10 backdrop-blur-2xl border border-white/40 dark:border-white/20 rounded-full px-6 py-2 shadow-[0_8px_32px_0_rgba(0, 0, 0, 0.3)];
+  }
+
+  .logo-container {
+    @apply bg-white dark:bg-slate-950 px-8 py-5 rounded-br-[40px] shadow-lg;
+  }
+
+  .nav-item {
+    @apply transition-all duration-300 relative py-2 text-white dark:text-white drop-shadow-md;
+  }
+
+  .nav-item::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-cyan-400 transition-all duration-300;
+  }
+
+  .nav-item:hover::after,
+  .nav-item.active::after {
+    @apply w-full;
+  }
 
   /* Glassmorphism utility */
   .glass {
-    @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-md;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    @apply bg-white/10 dark:bg-slate-900/40 backdrop-blur-md border border-white/20 dark:border-slate-800/50;
+  }
+
+  /* Page Content Offset for fixed header */
+  .page-offset {
+    @apply pt-40 md:pt-48;
   }
 
   /* Academic card */
