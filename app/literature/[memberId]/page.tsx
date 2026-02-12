@@ -4,7 +4,7 @@ import { use, useState } from "react";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/common/PageHeader";
 import Card from "@/components/ui/Card";
-import { member1Papers, member2Papers, member3Papers, member4Papers } from "@/data/literatureMemberData";
+import { member1Papers, member2Papers, member3Papers, member4Papers, member5Papers } from "@/data/literatureMemberData";
 import { FaFileExcel } from "react-icons/fa";
 
 // Map member IDs to data
@@ -13,6 +13,7 @@ const memberData = {
     member2: { name: "Hasanul Banna Arafat", papers: member2Papers },
     member3: { name: "Tanjina Akter Limo", papers: member3Papers },
     member4: { name: "Aisha Haque", papers: member4Papers },
+    member5: { name: "Wahiduzzaman Epon", papers: member5Papers },
 };
 
 export default function MemberLiteraturePage({ params }: { params: Promise<{ memberId: string }> }) {
@@ -32,7 +33,7 @@ export default function MemberLiteraturePage({ params }: { params: Promise<{ mem
                 description={`Research papers reviewed by ${data.name}`}
             >
                 <a
-                    href="https://docs.google.com/spreadsheets/d/1vi5YLbXMSTXZO4Hus0ZoGNT3ZYhEgUL6ilyJtmOgIFs/edit?gid=0#gid=0"
+                    href="https://docs.google.com/spreadsheets/d/1O9LsWBwWR1Nb4dTfXF8my6cCZk5cZGwBezjLWeeYtF4/edit?usp=drivesdk"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors font-medium shadow-sm"

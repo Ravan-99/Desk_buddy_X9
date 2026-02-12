@@ -1,19 +1,18 @@
 // Team supervisor information
 export const supervisor = {
-    name: "Dr. [Supervisor Name]",
-    designation: "Professor",
-    department: "Department of Robotics & Engineering",
-    institution: "University Name",
-    photo: "/images/robot_placeholder_1_1769887146845.png",
+    name: "MOHAMMAD SHIDUJAMAN, PHD",
+    designation: "Assistant Professor",
+    department: "Department of Computer Science & Engineering",
+    institution: "Independent University Bangladesh",
+    photo: "/images/team/supervisor_shidujaman.jpg",
     researchInterests: [
-        "Autonomous Robotics",
-        "Artificial Intelligence",
-        "Control Systems",
-        "Machine Learning"
+        "Explainable Artificial Intelligence and Robotics",
+        "Human Computer Interaction",
+        "Human Robot Interaction"
     ],
-    email: "supervisor@university.edu",
-    profileLink: "https://university.edu/faculty/supervisor",
-    bio: "Leading researcher in robotics and automation with over 15 years of experience in autonomous systems and AI integration."
+    email: "shidujaman@iub.edu.bd", // Placeholder email as not provided
+    profileLink: "",
+    bio: "Assistant Professor at the Department of Computer Science & Engineering, Independent University Bangladesh, specializing in XAI, Robotics, and HCI."
 };
 
 // Group members information
@@ -21,41 +20,51 @@ export const teamMembers = [
     {
         id: 1,
         name: "Prince Chowdhury",
-        role: "Team Lead & Hardware Specialist",
-        contribution: "System architecture design, hardware integration, and project coordination",
-        photo: "/images/robot_placeholder_2_1769887163264.png",
-        linkedin: "https://linkedin.com/in/member1",
-        researchgate: "https://researchgate.net/profile/member1",
-        github: "https://github.com/member1"
+        role: "Team Lead (Software & Hardware) & Website Handling",
+        contribution: "System architecture design, hardware integration, and project website management",
+        photo: "/images/team/member_prince.jpg",
+        linkedin: "",
+        researchgate: "https://www.researchgate.net/profile/Prince-Chowdhury?ev=hdr_xprf",
+        github: "https://github.com/Ravan-99"
     },
     {
         id: 2,
         name: "Hasanul Banna Arafat",
-        role: "Software Engineer",
-        contribution: "Algorithm development, software pipeline implementation, and code optimization",
-        photo: "/images/robot_placeholder_1_1769887146845.png",
-        linkedin: "https://linkedin.com/in/member2",
-        researchgate: "https://researchgate.net/profile/member2",
-        github: "https://github.com/member2"
+        role: "Software and Hardware",
+        contribution: "Algorithm development and hardware implementation",
+        photo: "/images/team/member_arafat.jpeg",
+        linkedin: "https://www.linkedin.com/in/arafat-hasan-435a16381/",
+        researchgate: "https://www.researchgate.net/profile/Hasanul-Banna-Arafat?ev=hdr_xprf",
+        github: "https://github.com/arafat2220252"
     },
     {
         id: 3,
         name: "Tanjina Akter Limo",
-        role: "AI/ML Specialist",
-        contribution: "Machine learning model design, training, and integration with robotic systems",
-        photo: "/images/robot_placeholder_2_1769887163264.png",
-        linkedin: "https://linkedin.com/in/member3",
-        researchgate: "https://researchgate.net/profile/member3",
-        github: "https://github.com/member3"
+        role: "Hardware and Writings",
+        contribution: "Hardware design and technical documentation",
+        photo: "/images/team/member_limo.jpg",
+        linkedin: "https://www.linkedin.com/in/tanjina-akter-limo-262a353ab/",
+        researchgate: "https://www.researchgate.net/profile/Tanjina-Limo?ev=hdr_xprf",
+        github: "https://github.com/LimoMoni"
     },
     {
         id: 4,
         name: "Aisha Haque",
-        role: "Research & Documentation",
-        contribution: "Literature review, research documentation, and technical writing",
-        photo: "/images/robot_placeholder_1_1769887146845.png",
-        linkedin: "https://linkedin.com/in/member4",
-        researchgate: "https://researchgate.net/profile/member4",
-        github: "https://github.com/member4"
+        role: "Software and Research",
+        contribution: "Software integration and research analysis",
+        photo: "/images/team/member_aisha.jpg",
+        linkedin: "https://www.linkedin.com/in/aisha-haque-8b47572a8/",
+        researchgate: "https://www.researchgate.net/profile/Aisha-Haque?ev=hdr_xprf",
+        github: "https://github.com/aishahaquemim-art"
+    },
+    {
+        id: 5,
+        name: "Wahiduzzaman Epon",
+        role: "Hardware and Logistics",
+        contribution: "Hardware component sourcing and logistics management",
+        photo: "/images/team/member_epon.jpg",
+        linkedin: "https://www.linkedin.com/in/md-wahiduzzaman-epon-8097053ab/",
+        researchgate: "https://www.researchgate.net/profile/Wahiduzzaman-Epon?ev=hdr_xprf",
+        github: "http://github.com/wahiduzzamanepon40"
     }
 ];

@@ -53,6 +53,7 @@ export default function Header() {
                 { href: "/literature/member2", label: "Hasanul Banna Arafat" },
                 { href: "/literature/member3", label: "Tanjina Akter Limo" },
                 { href: "/literature/member4", label: "Aisha Haque" },
+                { href: "/literature/member5", label: "Wahiduzzaman Epon" },
                 { href: "/references", label: "References" },
             ]
         },

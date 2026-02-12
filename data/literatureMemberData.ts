@@ -73,3 +73,19 @@ export const member4Papers: LiteraturePaper[] = Array.from({ length: 10 }).map((
     ],
     relevance: "High - Helps design our robot's behavior in crowded areas."
 }));
+
+export const member5Papers: LiteraturePaper[] = Array.from({ length: 10 }).map((_, i) => ({
+    id: i + 1,
+    title: `Visual SLAM and Depth Perception - Paper ${i + 1}`,
+    authors: "Miller, T. & Lee, S.",
+    year: "2024",
+    journal: "Journal of Robotics Research",
+    doi: `10.1177/JRR.2024.${5000 + i}`,
+    summary: "A comprehensive study on monocular and stereo visual SLAM techniques. The paper evaluates the performance of different feature extraction methods in sparse environments.",
+    keyFindings: [
+        "ORB-SLAM3 remains highly robust in static scenes",
+        "Deep depth estimation improves mapping in low-texture areas",
+        "Latency reduced by 30% through selective keyframe optimization"
+    ],
+    relevance: "High - Direct foundation for Epon's work on robotic vision."
+}));
