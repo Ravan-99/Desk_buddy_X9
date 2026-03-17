@@ -11,143 +11,153 @@ export interface Component {
 
 export const componentsData: Component[] = [
     {
-        id: "main-controller",
-        category: "Main Controller",
-        name: "ESP32-S3 DevKit",
-        model: "ESP32-S3-WROOM-1 N16R8",
-        function: "Main processing unit with WiFi/Bluetooth capabilities, handles system logic and sensors.",
+        id: "head-controller",
+        category: "Main Controllers",
+        name: "Seeed Studio XIAO ESP32-S3 Sense",
+        model: "ESP32-S3 Sense (Head Controller + Camera)",
+        function: "Main vision-enabled controller managing head logic and camera input.",
         quantity: 1,
-        unitPrice: 1750,
-        image: "/images/components/esp32s3.jpg"
+        unitPrice: 4190,
+        image: "/images/components/xiao_esp32_s3_sense.jpg"
     },
     {
-        id: "computer-vision",
-        category: "Computer Vision",
-        name: "ESP32-CAM",
-        model: "OV2640",
-        function: "Camera module for visual processing and facial recognition tasks.",
+        id: "nano-controller",
+        category: "Main Controllers",
+        name: "Waveshare ESP32-S3-Nano Development board",
+        model: "ESP32-S3-Nano",
+        function: "Development board for motor control, sensor integration, and system logic.",
         quantity: 1,
-        unitPrice: 950,
-        image: "/images/components/esp32cam.jpg"
+        unitPrice: 1850,
+        image: "/images/components/placeholder.jpg"
     },
     {
-        id: "audio-input",
-        category: "Audio Input",
-        name: "INMP441 / SPH0645",
-        model: "I2S Microphone",
-        function: "Digital MEMS microphone for high-quality audio input and voice commands.",
-        quantity: 1,
-        unitPrice: 350,
-        image: "/images/components/microphone.jpg"
-    },
-    {
-        id: "audio-output-amp",
-        category: "Audio Output",
-        name: "MAX98357A",
-        model: "I2S Audio Amplifier",
-        function: "Class D amplifier to convert I2S audio data to speaker signals.",
+        id: "oled-display",
+        category: "Interaction & Feedback",
+        name: "1.3-inch I2C OLED Display",
+        model: "SH1106 / SSD1306",
+        function: "Displays status information, facial expressions, and debugging data.",
         quantity: 1,
         unitPrice: 450,
-        image: "/images/components/amplifier.jpg"
+        image: "/images/components/oled_1.3.jpg"
     },
     {
-        id: "audio-output-speaker",
-        category: "Audio Output",
-        name: "4Ω / 3–5W Mini Speaker",
-        model: "Mini Speaker",
-        function: "Audio output device for voice responses and sound effects.",
-        quantity: 1,
-        unitPrice: 180,
-        image: "/images/components/speaker.jpg"
-    },
-    {
-        id: "visual-expression",
-        category: "Visual Expression",
-        name: "0.96” SSD1306 OLED",
-        model: "I2C OLED Display",
-        function: "Display for showing status, expressions, or debugging information.",
-        quantity: 1,
-        unitPrice: 290,
-        image: "/images/components/oled.jpg"
-    },
-    {
-        id: "locomotion",
-        category: "Locomotion",
-        name: "N20 DC Gear Motors",
-        model: "N20 (2×)",
-        function: "Compact motors for robot movement and drive system.",
+        id: "tof-sensor",
+        category: "Vision & Sensors",
+        name: "VL53L0X Time-of-Flight (ToF) Sensors",
+        model: "VL53L0X",
+        function: "Precision distance sensing using laser-based Time-of-Flight technology.",
         quantity: 2,
-        unitPrice: 350,
-        image: "/images/components/n20_motor.jpg"
+        unitPrice: 650,
+        image: "/images/components/vl53l0x.jpg"
     },
     {
-        id: "motor-control",
-        category: "Motor Control",
-        name: "TB6612FNG / DRV8833",
-        model: "Dual Motor Driver",
-        function: "Controls speed and direction of DC motors using PWM signals.",
+        id: "motor-driver",
+        category: "Motion System",
+        name: "TB6612FNG Dual Motor Driver",
+        model: "TB6612FNG",
+        function: "High-efficiency motor driver for controlling locomotion motors.",
         quantity: 1,
         unitPrice: 250,
         image: "/images/components/motor_driver.jpg"
     },
     {
-        id: "gesture-control",
-        category: "Gesture Control",
-        name: "SG90 / MG90S Servo Motor",
-        model: "Micro Servo",
-        function: "Actuator for precise movements like head tilt or arm gestures.",
-        quantity: 1,
-        unitPrice: 210,
-        image: "/images/components/servo.jpg"
+        id: "gear-motors",
+        category: "Motion System",
+        name: "N20 Micro Gear Motors",
+        model: "6V, 200–300 RPM",
+        function: "Reliable power delivery for track-based robot movement.",
+        quantity: 2,
+        unitPrice: 350,
+        image: "/images/components/n20_motor.jpg"
     },
     {
-        id: "proximity-sensing",
-        category: "Proximity Sensing",
-        name: "HC-SR04 / JSN-SR04T",
-        model: "Ultrasonic Sensor",
-        function: "Measures distance to objects for obstacle avoidance.",
+        id: "ultrasonic-sensor",
+        category: "Vision & Sensors",
+        name: "US-100 Ultrasonic Distance Sensor",
+        model: "US-100",
+        function: "Obstacle detection and distance measurement with temperature compensation.",
         quantity: 1,
-        unitPrice: 110,
-        image: "/images/components/ultrasonic.jpg"
+        unitPrice: 490,
+        image: "/images/components/us100.jpg"
     },
     {
-        id: "interaction-input",
-        category: "Interaction Input",
-        name: "TTP223 / ESP32 Capacitive Pin",
-        model: "Capacitive Touch",
-        function: "Provides touch-sensitive input for user interaction.",
+        id: "lipo-battery",
+        category: "Power System",
+        name: "3.7V LiPo Battery",
+        model: "800mAh – 1200mAh",
+        function: "Main high-density power storage for the robotics platform.",
         quantity: 1,
-        unitPrice: 40,
-        image: "/images/components/touch_sensor.jpg"
+        unitPrice: 850,
+        image: "/images/components/lipo_battery.jpg"
     },
     {
-        id: "power-source",
-        category: "Power Source",
-        name: "18650 Li-ion / Li-Po Battery Pack",
-        model: "3.7V Battery",
-        function: "Main power reservoir for untethered robot operation.",
-        quantity: 1,
-        unitPrice: 450,
-        image: "/images/components/battery.jpg"
-    },
-    {
-        id: "power-management",
-        category: "Power Management",
-        name: "TP4056 / BMS Charging Module",
-        model: "Charging & Protection",
-        function: "Manages battery charging and provides safety protections.",
+        id: "charging-module",
+        category: "Power System",
+        name: "TP4056 Charging Module",
+        model: "TP4056 with Protection",
+        function: "Safe battery charging and discharge protection system.",
         quantity: 1,
         unitPrice: 80,
-        image: "/images/components/bms.jpg"
+        image: "/images/components/tp4056.jpg"
     },
     {
-        id: "power-regulation",
-        category: "Power Regulation",
-        name: "5V / 3.3V DC-DC Buck Converter",
-        model: "Voltage Regulator",
-        function: "Regulates battery voltage to stable 5V and 3.3V for electronics.",
+        id: "boost-converter",
+        category: "Power System",
+        name: "MT3608 DC-DC Boost Converter",
+        model: "MT3608",
+        function: "Steps up battery voltage to required 5V for major components.",
         quantity: 1,
-        unitPrice: 150,
-        image: "/images/components/buck_converter.jpg"
+        unitPrice: 120,
+        image: "/images/components/mt3608.jpg"
+    },
+    {
+        id: "touch-sensors",
+        category: "Interaction & Feedback",
+        name: "Copper Foil Tape Pieces",
+        model: "Capacitive Touch Sensors",
+        function: "Conductive tape used as electrodes for touch-sensitive interaction.",
+        quantity: 3,
+        unitPrice: 50,
+        image: "/images/components/copper_tape.jpg"
+    },
+    {
+        id: "audio-amplifier",
+        category: "Interaction & Feedback",
+        name: "MAX98357A I2S DAC Class D Mono Amplifier Module",
+        model: "MAX98357A",
+        function: "I2S digital audio amplifier for high-quality sound output.",
+        quantity: 1,
+        unitPrice: 450,
+        image: "/images/components/placeholder.jpg"
+    },
+    {
+        id: "speaker",
+        category: "Interaction & Feedback",
+        name: "3W 8Ω Speaker",
+        model: "3W 8Ω",
+        function: "Audio playback for interactions and sound effects.",
+        quantity: 1,
+        unitPrice: 250,
+        image: "/images/components/placeholder.jpg"
+    },
+    {
+        id: "chassis-kit",
+        category: "Mechanical Structure",
+        name: "SMARS 3D Printed Chassis & Track Kit",
+        model: "SMARS v1",
+        function: "Modulal structural frame and locomotion assembly.",
+        quantity: 1,
+        unitPrice: 1500,
+        image: "/images/components/smars_chassis.jpg"
+    },
+    {
+        id: "jumper-wires",
+        category: "Wiring & Connectivity",
+        name: "Set Silicone Jumper Wires",
+        model: "Silicone Insulated",
+        function: "High-flexibility connections for wiring components.",
+        quantity: 1,
+        unitPrice: 200,
+        image: "/images/components/jumper_wires.jpg"
     }
 ];

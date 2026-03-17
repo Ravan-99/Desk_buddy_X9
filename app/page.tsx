@@ -17,8 +17,7 @@ export default function LandingPage() {
 
           {/* Description */}
           <p className="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-10 fade-in">
-            Advancing the future of intelligent autonomous systems through cutting-edge research,
-            innovative design, and rigorous academic methodology.
+            An AI-Based Companion Desk Robot with Computer Vision–Enhanced Multimodal Perception and Sensor-Guided Interaction for Expressive Motion and Behavior
           </p>
 
           {/* CTA Button */}
