@@ -18,7 +18,7 @@ export const componentsData: Component[] = [
         function: "Main vision-enabled controller managing head logic and camera input.",
         quantity: 1,
         unitPrice: 4190,
-        image: "/images/components/xiao_esp32_s3_sense.jpg"
+        image: "/images/components/seed studio xihao s3 cam.png"
     },
     {
         id: "nano-controller",
@@ -28,7 +28,7 @@ export const componentsData: Component[] = [
         function: "Development board for motor control, sensor integration, and system logic.",
         quantity: 1,
         unitPrice: 1850,
-        image: "/images/components/placeholder.jpg"
+        image: "/images/components/waveshare esp32 s3 nano.png"
     },
     {
         id: "oled-display",
@@ -38,7 +38,7 @@ export const componentsData: Component[] = [
         function: "Displays status information, facial expressions, and debugging data.",
         quantity: 1,
         unitPrice: 450,
-        image: "/images/components/oled_1.3.jpg"
+        image: "/images/components/0.96 inch oled display.png"
     },
     {
         id: "tof-sensor",
@@ -48,7 +48,7 @@ export const componentsData: Component[] = [
         function: "Precision distance sensing using laser-based Time-of-Flight technology.",
         quantity: 2,
         unitPrice: 650,
-        image: "/images/components/vl53l0x.jpg"
+        image: "/images/components/vl53lox.jpg"
     },
     {
         id: "motor-driver",
@@ -58,7 +58,7 @@ export const componentsData: Component[] = [
         function: "High-efficiency motor driver for controlling locomotion motors.",
         quantity: 1,
         unitPrice: 250,
-        image: "/images/components/motor_driver.jpg"
+        image: "/images/components/TB6612.avif"
     },
     {
         id: "gear-motors",
@@ -78,7 +78,7 @@ export const componentsData: Component[] = [
         function: "Obstacle detection and distance measurement with temperature compensation.",
         quantity: 1,
         unitPrice: 490,
-        image: "/images/components/us100.jpg"
+        image: "/images/components/ultrasonic-range-sensor-us100.jpg"
     },
     {
         id: "lipo-battery",
@@ -88,7 +88,7 @@ export const componentsData: Component[] = [
         function: "Main high-density power storage for the robotics platform.",
         quantity: 1,
         unitPrice: 850,
-        image: "/images/components/lipo_battery.jpg"
+        image: "/images/components/37v-1500mah.jpg"
     },
     {
         id: "charging-module",
@@ -98,7 +98,7 @@ export const componentsData: Component[] = [
         function: "Safe battery charging and discharge protection system.",
         quantity: 1,
         unitPrice: 80,
-        image: "/images/components/tp4056.jpg"
+        image: "/images/components/tp4056-1a-li-ion-lithium-battery-charging-module.jpg"
     },
     {
         id: "boost-converter",
@@ -108,7 +108,7 @@ export const componentsData: Component[] = [
         function: "Steps up battery voltage to required 5V for major components.",
         quantity: 1,
         unitPrice: 120,
-        image: "/images/components/mt3608.jpg"
+        image: "/images/components/mt3608-2a-max-dc-dc-step-up.jpg"
     },
     {
         id: "touch-sensors",
@@ -118,7 +118,7 @@ export const componentsData: Component[] = [
         function: "Conductive tape used as electrodes for touch-sensitive interaction.",
         quantity: 3,
         unitPrice: 50,
-        image: "/images/components/copper_tape.jpg"
+        image: "/images/components/copper foil.avif"
     },
     {
         id: "audio-amplifier",
@@ -128,7 +128,7 @@ export const componentsData: Component[] = [
         function: "I2S digital audio amplifier for high-quality sound output.",
         quantity: 1,
         unitPrice: 450,
-        image: "/images/components/placeholder.jpg"
+        image: "/images/components/MAX98357 I2S 3W Class D Amplifier.png"
     },
     {
         id: "speaker",
@@ -138,7 +138,7 @@ export const componentsData: Component[] = [
         function: "Audio playback for interactions and sound effects.",
         quantity: 1,
         unitPrice: 250,
-        image: "/images/components/placeholder.jpg"
+        image: "/images/components/3W speaker.png"
     },
     {
         id: "chassis-kit",
@@ -148,7 +148,7 @@ export const componentsData: Component[] = [
         function: "Modulal structural frame and locomotion assembly.",
         quantity: 1,
         unitPrice: 1500,
-        image: "/images/components/smars_chassis.jpg"
+        image: "/images/components/SMARS 3D.png"
     },
     {
         id: "jumper-wires",
@@ -158,6 +158,6 @@ export const componentsData: Component[] = [
         function: "High-flexibility connections for wiring components.",
         quantity: 1,
         unitPrice: 200,
-        image: "/images/components/jumper_wires.jpg"
+        image: "/images/components/Jumpers.png"
     }
 ];

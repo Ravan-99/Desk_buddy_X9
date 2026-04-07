@@ -44,6 +44,7 @@ export default function Header() {
                 { href: "/results", label: "Results" },
                 { href: "/future", label: "Future Work" },
                 { href: "/components-list", label: "Components List" },
+                { href: "/weekly-updates", label: "Weekly Updates" },
             ]
         },
         {

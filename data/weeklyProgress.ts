@@ -1,92 +1,75 @@
-// Weekly progress tracking data
+// Weekly progress tracking data for the Robox project
 export const weeklyProgress = [
     {
         week: 1,
-        dateRange: "January 1-7, 2026",
-        tasksCompleted: [
-            "Project kickoff and team formation",
-            "Initial literature review",
-            "Defined project scope and objectives",
-            "Created project timeline"
+        status: "We have covered team formation and domain selection.",
+        tasksDone: [
+            "Formally established the 5-member Robox development team.",
+            "Appointed Leader 1 and Leader 2 to manage project timelines and deliverables.",
+            "Assigned specific individual responsibilities: Software Lead, Hardware Lead, Writing/Documentation Lead, Component Purchasing, and Assembly Lead.",
+            "Selected and finalized the official project domain: Micro-robotics + Soft-robotics, with a specific application focus on Social Robots in Education.",
         ],
-        challenges: [
-            "Limited initial understanding of hardware requirements",
-            "Balancing academic coursework with project timeline"
-        ],
-        learnings: [
-            "Importance of thorough planning in robotics projects",
-            "Need for interdisciplinary collaboration"
-        ],
-        nextSteps: [
-            "Deepen literature review",
-            "Finalize system architecture design"
-        ]
     },
     {
         week: 2,
-        dateRange: "January 8-14, 2026",
-        tasksCompleted: [
-            "Completed comprehensive literature review",
-            "Finalized system architecture",
-            "Ordered required hardware components",
-            "Set up development environment"
+        status: "We have covered initial research and website deployment.",
+        tasksDone: [
+            "Deployed the initial version of the team's academic website for weekly faculty presentations.",
+            "Conducted initial academic database research.",
+            "Each of the 5 team members successfully searched, filtered, and selected 3 highly relevant research papers (15 total) from the IEEE Xplore database regarding Social and Educational Robotics.",
         ],
-        challenges: [
-            "Selecting appropriate sensors within budget constraints",
-            "Version control setup for team collaboration"
-        ],
-        learnings: [
-            "Trade-offs between sensor accuracy and cost",
-            "Best practices for collaborative coding"
-        ],
-        nextSteps: [
-            "Begin software development",
-            "Test individual hardware components"
-        ]
     },
     {
         week: 3,
-        dateRange: "January 15-21, 2026",
-        tasksCompleted: [
-            "Developed basic control algorithms",
-            "Tested motor controllers and sensors",
-            "Created initial software pipeline",
-            "Designed survey for user research"
+        status: "We have covered the Literature Review and Component Sourcing.",
+        tasksDone: [
+            "Executed a deep-dive Literature Review; each member analyzed and summarized 10 papers from Google Scholar (cited between 2023–2026), totaling 50 papers.",
+            "Synthesized this massive research block into a final project summary focusing on natural language processing and interactive storytelling.",
+            "Drafted the official Bill of Materials (BOM) including detailed figures and pricing for the ESP32-S3 microcontroller, TB6612FNG motor driver, and VL53L0X TOF sensors.",
         ],
-        challenges: [
-            "Integration issues between hardware components",
-            "Debugging communication protocols"
-        ],
-        learnings: [
-            "Importance of component compatibility testing",
-            "Serial communication best practices"
-        ],
-        nextSteps: [
-            "Integrate hardware and software",
-            "Conduct initial system testing"
-        ]
     },
     {
         week: 4,
-        dateRange: "January 22-28, 2026",
-        tasksCompleted: [
-            "Integrated hardware and software systems",
-            "Conducted first successful system test",
-            "Distributed and collected surveys",
-            "Began data analysis"
+        status: "We have covered Mathematical Modeling and AI System Planning.",
+        tasksDone: [
+            "Solved complex first-order linear and exact differential equations to accurately model the motor system's physical responses and differential drive kinematics.",
+            "Designed the dual-board system architecture for \"Robox.\"",
+            "Mapped out the firmware requirements for local Edge AI models, specifically targeting object detection capabilities on the ESP32-S3.",
         ],
-        challenges: [
-            "System latency issues",
-            "Low survey response rate initially"
-        ],
-        learnings: [
-            "Optimization techniques for real-time systems",
-            "Effective survey distribution strategies"
-        ],
-        nextSteps: [
-            "Optimize system performance",
-            "Complete data analysis and visualization"
-        ]
     },
-    // Add more weeks as needed
+    {
+        week: 5,
+        status: "We have covered Advanced Sensor Planning and Voice Interaction Logic.",
+        tasksDone: [
+            "Held technical discussions on integrating the US-100 ultrasonic sensor to provide robust, long-range obstacle avoidance to complement the short-range TOF sensors.",
+            "Planned the software architecture for Voice Integration, outlining the logic for custom wake words and interactive audio responses to be implemented in the coming weeks.",
+        ],
+    },
+    {
+        week: 6,
+        status: "We have covered Software Development and Safety Protocols.",
+        tasksDone: [
+            "Developed a custom Bluetooth LE (BLE) controller application via MIT App Inventor using stable global variable arrays for reliable device connection.",
+            "Designed and programmed an \"Emergency Rescue\" protocol using VL53L0X TOF sensors to detect table edges (cliffs) and prevent physical hardware damage.",
+        ],
+    },
+    {
+        week: 7,
+        status: "We have covered Motor Logic Refinement and PWM Control.",
+        tasksDone: [
+            "Programmed the TB6612FNG motor driver logic.",
+            "Refined the PWM signals to ensure \"clean and linear\" forward, backward, and point-turn motions, compensating for any physical motor discrepancies.",
+        ],
+    },
+    {
+        week: 8,
+        status: "We have covered Hardware Assembly and Body Construction.",
+        isCurrent: true,
+        tasksDone: [
+            "Finalized the physical body hardware build.",
+            "Completed the complex wiring of the ESP32-S3 Nano, motor drivers, and power distribution systems.",
+            "Conducted successful field tests for high-precision drive stability and cliff-recovery timing.",
+            "Prepared the physical chassis to receive the upcoming US-100 and voice module integrations.",
+        ],
+    },
 ];
