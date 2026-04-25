@@ -38,7 +38,6 @@ export default function Header() {
         {
             label: "Project",
             children: [
-                { href: "/home", label: "Project Overview" },
                 { href: "/methodology", label: "Methodology" },
                 { href: "/survey", label: "Survey Data" },
                 { href: "/results", label: "Results" },

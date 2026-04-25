@@ -21,9 +21,9 @@ export const teamMembers = [
         id: 1,
         name: "Prince Chowdhury",
         role: "Team Lead (Software & Hardware) & Website Handling",
-        contribution: "System architecture design, hardware integration, and project website management",
-        photo: "/images/team/member_prince.jpg",
-        linkedin: "",
+        contribution: "Project Lead overseeing end-to-end development, including system architecture, hardware-software integration, and primary website development",
+        photo: "/images/team/member_prince.jpeg",
+        linkedin: "https://www.linkedin.com/in/prince-chowdhury/",
         researchgate: "https://www.researchgate.net/profile/Prince-Chowdhury?ev=hdr_xprf",
         github: "https://github.com/Ravan-99"
     },
@@ -39,10 +39,10 @@ export const teamMembers = [
     },
     {
         id: 3,
-        name: "Tanjina Akter Limo",
+        name: "Tanjila Akter",
         role: "Hardware and Writings",
         contribution: "Hardware design and technical documentation",
-        photo: "/images/team/member_limo.jpg",
+        photo: "/images/team/member_tanjila.jpeg",
         linkedin: "https://www.linkedin.com/in/tanjina-akter-limo-262a353ab/",
         researchgate: "https://www.researchgate.net/profile/Tanjina-Limo?ev=hdr_xprf",
         github: "https://github.com/LimoMoni"

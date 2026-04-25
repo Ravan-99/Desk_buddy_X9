@@ -16,122 +16,76 @@ export default function MethodologyPage() {
                         Hardware Architecture
                     </h2>
 
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Computing Platform</h3>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Dual-Board Computing Platform</h3>
                     <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
-                        <li>Raspberry Pi 4 (4GB RAM) - Main processing unit running ROS</li>
-                        <li>Arduino Mega 2560 - Low-level motor control and sensor interfacing</li>
-                        <li>Power management system with 12V LiPo battery (5000mAh)</li>
+                        <li><strong>AI Head (ESP32-S3 Sense):</strong> Processes video frames via TinyML models and records local audio.</li>
+                        <li><strong>Body (ESP32-S3-Nano):</strong> Handles the 8MB PSRAM buffer for the ElevenLabs audio stream and locomotion.</li>
+                        <li>Distributed processing design ensures smooth audio buffering while simultaneously tracking visual input without CPU blocking.</li>
                     </ul>
 
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Sensors</h3>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Sensors & Safety Array</h3>
                     <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
-                        <li>RPLiDAR A1 - 360° laser range finder for obstacle detection and mapping</li>
-                        <li>Intel RealSense D435i - RGB-D camera for depth perception and visual odometry</li>
-                        <li>MPU6050 IMU - 6-axis gyroscope and accelerometer for orientation tracking</li>
-                        <li>HC-SR04 Ultrasonic sensors (×4) - Supplementary obstacle detection</li>
+                        <li><strong>VL53L0X (I2C):</strong> Time-of-Flight sensor serving as the primary "Cliff Detector" for absolute spatial safety over any desk texture.</li>
+                        <li><strong>US-100 (UART):</strong> Ultrasonic sensor for obstacle detection, freeing up CPU cycles with UART protocol.</li>
+                        <li><strong>TTP223B:</strong> Tactile feedback sensors integrated into the chassis for touch-reactive behaviors.</li>
                     </ul>
 
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Actuation</h3>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Locomotion & Expressivity</h3>
                     <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-                        <li>Differential drive system with two DC motors (12V, 200 RPM)</li>
-                        <li>Incremental rotary encoders for odometry feedback</li>
-                        <li>Motor driver module (L298N) for bidirectional speed control</li>
+                        <li>Dual N20 gear motors driven by the TB6612FNG H-bridge for physical movement.</li>
+                        <li>I2C OLED Display (SSD1306) utilizing the FluxGarage library for procedural pupil generation and expressions.</li>
+                        <li>Control is achieved via high-frequency PWM to manage torque effectively without wheel encoders.</li>
                     </ul>
                 </Card>
 
                 {/* Software Pipeline */}
                 <Card className="mb-8">
                     <h2 className="text-3xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                        Software Pipeline
+                        Software & Intelligence Pipeline
                     </h2>
 
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        Our software architecture is built on ROS (Robot Operating System) Noetic, providing
-                        modular, distributed processing capabilities. The pipeline consists of several interconnected nodes:
+                        Unlike traditional loop-driven robotics, Robox leverages a <strong>Sense-Think-Act-Feel</strong> architecture optimized for the dual ESP32-S3 setup.
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-4 mb-4">
                         <div className="p-4 border-l-4 border-blue-900 bg-blue-50 dark:bg-slate-700">
-                            <h4 className="font-bold mb-2">Perception Module</h4>
-                            <p className="text-sm">Processes LiDAR, camera, and IMU data for environmental understanding</p>
+                            <h4 className="font-bold mb-2">1. Visual Edge Perception</h4>
+                            <p className="text-sm">Edge Impulse FOMO 96x96 TinyML models handle real-time gesture recognition locally on the AI Head without cloud latency.</p>
                         </div>
                         <div className="p-4 border-l-4 border-cyan-600 bg-cyan-50 dark:bg-slate-700">
-                            <h4 className="font-bold mb-2">Localization & Mapping</h4>
-                            <p className="text-sm">SLAM implementation using <code>gmapping</code> or <code>slam_toolbox</code></p>
+                            <h4 className="font-bold mb-2">2. Conversational Voice AI</h4>
+                            <p className="text-sm">High-speed WebSocket streams connect the robot's microphone to ElevenLabs for natural, low-latency, and emotionally modulated speech synthesis.</p>
                         </div>
                         <div className="p-4 border-l-4 border-blue-900 bg-blue-50 dark:bg-slate-700">
-                            <h4 className="font-bold mb-2">Navigation Stack</h4>
-                            <p className="text-sm">Path planning with <code>move_base</code>, costmap generation, and trajectory execution</p>
+                            <h4 className="font-bold mb-2">3. Procedural Expression</h4>
+                            <p className="text-sm">The FluxGarage library enables procedurally generated smooth eye animations rather than static bitmaps, providing immediate micro-expressions to stimuli.</p>
                         </div>
                         <div className="p-4 border-l-4 border-cyan-600 bg-cyan-50 dark:bg-slate-700">
-                            <h4 className="font-bold mb-2">Control Interface</h4>
-                            <p className="text-sm">Low-level motor control via serial communication with Arduino</p>
+                            <h4 className="font-bold mb-2">4. Multimodal Fusion</h4>
+                            <p className="text-sm">A custom byte-synchronization protocol merges the ElevenLabs cloud audio streams with fast, overriding local safety interrupts (like a stop hand gesture).</p>
                         </div>
                     </div>
-
-                    <p className="text-sm text-gray-600 dark:text-gray-400 italic">
-                        All nodes communicate via ROS topics and services, enabling real-time data exchange and modular development.
-                    </p>
                 </Card>
 
-                {/* Control Algorithms */}
+                {/* Safety & Real-Time Algorithms */}
                 <Card className="mb-8">
                     <h2 className="text-3xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                        Control Algorithms
+                        Safety & Real-Time Algorithms
                     </h2>
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        1. Path Planning - A* Algorithm
+                        FreeRTOS Task Partitioning
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        We employ the A* search algorithm for global path planning on the occupancy grid map.
-                        The heuristic function combines Euclidean distance with obstacle proximity weighting,
-                        ensuring both optimality and safety in path selection.
+                        To manage the "Resource-Perception Paradox", we utilize FreeRTOS to dedicate primary cores to audio WebSockets, while safety tasks—such as UART US-100 range gathering and I2C VL53L0X cliff-edge detection—run asynchronously.
                     </p>
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        2. Local Planning - Dynamic Window Approach (DWA)
+                        Reflexive Object Avoidance & Cliff Overrides
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        For real-time obstacle avoidance, we use DWA which simulates multiple velocity trajectories
-                        within the robot's dynamic constraints and selects the optimal trajectory based on clearance,
-                        goal alignment, and velocity objectives.
-                    </p>
-
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        3. Motor Control - PID Controller
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300">
-                        Wheel velocity is regulated using PID control with encoder feedback. Tuned parameters
-                        (Kp=2.5, Ki=0.1, Kd=0.05) ensure smooth velocity tracking and minimize steady-state error.
-                    </p>
-                </Card>
-
-                {/* AI/ML Integration */}
-                <Card>
-                    <h2 className="text-3xl font-bold text-blue-900 dark:text-cyan-400 mb-4">
-                        AI/ML Integration
-                    </h2>
-
-                    <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        Machine learning enhances our system's intelligence in two key areas:
-                    </p>
-
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        Object Detection & Recognition
-                    </h3>
-                    <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
-                        <li>YOLOv8-nano model for real-time object detection from camera feed</li>
-                        <li>Trained on custom dataset with 15 object classes relevant to our operational environment</li>
-                        <li>Achieves 85% mAP at 30 FPS on Raspberry Pi 4 with TensorFlow Lite optimization</li>
-                    </ul>
-
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        Behavioral Learning (Future Work)
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300">
-                        We plan to implement reinforcement learning for adaptive navigation strategies, allowing
-                        the robot to learn from experience and optimize its behavior in complex scenarios.
+                        If the VL53L0X detector registers a flight-time implying a cliff edge (the edge of the desk), an interrupt immediately halts the motor bridge, overriding whatever actions the cloud LLM/Conversational AI suggested, ensuring physical safety.
                     </p>
                 </Card>
             </div>

@@ -64,12 +64,31 @@ export const weeklyProgress = [
     {
         week: 8,
         status: "We have covered Hardware Assembly and Body Construction.",
-        isCurrent: true,
         tasksDone: [
             "Finalized the physical body hardware build.",
             "Completed the complex wiring of the ESP32-S3 Nano, motor drivers, and power distribution systems.",
             "Conducted successful field tests for high-precision drive stability and cliff-recovery timing.",
             "Prepared the physical chassis to receive the upcoming US-100 and voice module integrations.",
+        ],
+    },
+    {
+        week: 9,
+        status: "We have covered ElevenLabs Cloud Integration and Visual AI.",
+        tasksDone: [
+            "Trained and deployed the Edge Impulse FOMO 96x96 model for rapid gesture recognition entirely on the edge device.",
+            "Established the dual-board WebSocket streaming connection to ElevenLabs APIs for high-fidelity, conversational audio returns.",
+            "Integrated the FluxGarage procedural OLED animations to synchronize with interaction timings, masking cloud latency effectively.",
+        ],
+    },
+    {
+        week: 10,
+        status: "We have covered Final User Testing and Manuscript Submission.",
+        isCurrent: true,
+        tasksDone: [
+            "Conducted robust Human-Robot Interaction (HRI) perception studies across demographic cohorts to test the 'Persona Effect'.",
+            "Synthesized latency metrics and quantitative findings into the final project documentation.",
+            "Drafted and formatted the complete research manuscript for IEEE and Springer publication standards.",
+            "Deployed the final showcase website containing experimental metrics and downloadable paper formats.",
         ],
     },
 ];

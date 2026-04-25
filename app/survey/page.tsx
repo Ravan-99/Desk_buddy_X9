@@ -100,7 +100,7 @@ export default function SurveyPage() {
                                 data={responses.usefulnessRating}
                                 dataKey="percentage"
                                 nameKey="rating"
-                                title="Perceived Usefulness (%)"
+                                title="Perceived Naturalness (%)"
                                 colors={["#10b981", "#3b82f6", "#6b7280", "#f59e0b", "#ef4444"]}
                             />
                         </Card>

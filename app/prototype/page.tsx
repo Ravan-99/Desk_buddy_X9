@@ -6,17 +6,19 @@ import Image from "next/image";
 
 export default function PrototypePage() {
     const images = [
-        { src: "/images/robot_placeholder_2_1769887163264.png", alt: "Prototype Side View" },
-        { src: "/images/robot_placeholder_1_1769887146845.png", alt: "Prototype Front View" },
-        { src: "/images/robot_placeholder_2_1769887163264.png", alt: "Sensor Array Detail" },
-        { src: "/images/robot_placeholder_1_1769887146845.png", alt: "Chassis Assembly" },
-        { src: "/images/robot_placeholder_2_1769887163264.png", alt: "Electronic Circuitry" },
-        { src: "/images/robot_placeholder_1_1769887146845.png", alt: "Field Testing" },
+        { src: "/prototype_assets/IMG20260417072859.jpg", alt: "Prototype Image 2" },
+        { src: "/prototype_assets/IMG_20260418_161108.jpg", alt: "Prototype Image 3" },
+        { src: "/prototype_assets/IMG_20260418_161245.jpg", alt: "Prototype Image 4" },
+        { src: "/prototype_assets/IMG_20260418_161335.jpg", alt: "Prototype Image 5" },
+        { src: "/prototype_assets/received_939446995674613.jpeg", alt: "Prototype Image 6" },
+        { src: "/prototype_assets/Screenshot_2026-04-18-16-09-57-07_99c04817c0de5652397fc8b56c3b3817.jpg", alt: "Prototype Image 7" }
     ];
 
     const videos = [
-        { id: "dQw4w9WgXcQ", title: "Autonomous Navigation Demo 1" }, // Placeholder YouTube ID
-        { id: "dQw4w9WgXcQ", title: "Obstacle Avoidance Test" },      // Placeholder YouTube ID
+        { type: "youtube", src: "f6f-ZYVmAFc", title: "Project Demonstration (YouTube)" },
+        { type: "local", src: "/prototype_assets/Cliff Sensing AND steps back.mp4", title: "Cliff Sensing & Fall Prevention" },
+        { type: "local", src: "/prototype_assets/IF taken got angry.mp4", title: "Behavioral Response: Angry" },
+        { type: "local", src: "/prototype_assets/Sensing OBstacle in its path and getting sad as it cant move forward.mp4", title: "Obstacle Detection & Sad Response" }
     ];
 
     return (
@@ -53,26 +55,35 @@ export default function PrototypePage() {
 
                 {/* Video Gallery */}
                 <h2 className="text-2xl font-bold text-blue-900 dark:text-cyan-400 mb-6 border-b pb-2 border-gray-200 dark:border-slate-700">
-                    Demonstration Videos
+                    Demonstration Video
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
                     {videos.map((video, idx) => (
                         <Card key={idx} className="p-0 overflow-hidden">
                             <div className="relative pt-[56.25%] bg-black">
-                                <iframe
-                                    className="absolute top-0 left-0 w-full h-full"
-                                    src={`https://www.youtube.com/embed/${video.id}`}
-                                    title={video.title}
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowFullScreen
-                                ></iframe>
+                                {video.type === "youtube" ? (
+                                    <iframe
+                                        className="absolute top-0 left-0 w-full h-full"
+                                        src={`https://www.youtube.com/embed/${video.src}`}
+                                        title={video.title}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowFullScreen
+                                    ></iframe>
+                                ) : (
+                                    <video
+                                        className="absolute top-0 left-0 w-full h-full"
+                                        controls
+                                        src={video.src}
+                                        title={video.title}
+                                    />
+                                )}
                             </div>
                             <div className="p-4">
                                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
                                     {video.title}
                                 </h3>
                                 <p className="text-sm text-gray-500">
-                                    YouTube Demonstration
+                                    {video.type === "youtube" ? "YouTube Demonstration" : "Local Demonstration"}
                                 </p>
                             </div>
                         </Card>

@@ -16,27 +16,20 @@ export default function ResultsPage() {
                         Experimental Setup
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        We conducted comprehensive testing across three distinct environments to evaluate our
-                        system's performance under varying operational conditions:
+                        We conducted comprehensive testing to evaluate our distributed edge-cloud architecture, focusing on the "Resource-Perception Paradox" and user perception in desk-based environments:
                     </p>
 
-                    <div className="grid md:grid-cols-3 gap-4">
+                    <div className="grid md:grid-cols-2 gap-4">
                         <div className="p-4 bg-blue-50 dark:bg-slate-700 rounded-lg">
-                            <h4 className="font-bold text-blue-900 dark:text-cyan-400 mb-2">Environment A</h4>
+                            <h4 className="font-bold text-blue-900 dark:text-cyan-400 mb-2">Edge Vision Testing</h4>
                             <p className="text-sm text-gray-700 dark:text-gray-300">
-                                Structured indoor space (laboratory) with known static obstacles
+                                96x96 FOMO model deployed on ESP32-S3 across varied lighting conditions to evaluate real-time gesture recognition locally.
                             </p>
                         </div>
                         <div className="p-4 bg-cyan-50 dark:bg-slate-700 rounded-lg">
-                            <h4 className="font-bold text-cyan-600 dark:text-cyan-400 mb-2">Environment B</h4>
+                            <h4 className="font-bold text-cyan-600 dark:text-cyan-400 mb-2">Cloud Audio Testing</h4>
                             <p className="text-sm text-gray-700 dark:text-gray-300">
-                                Semi-structured corridor with pedestrian traffic (dynamic obstacles)
-                            </p>
-                        </div>
-                        <div className="p-4 bg-blue-50 dark:bg-slate-700 rounded-lg">
-                            <h4 className="font-bold text-blue-900 dark:text-cyan-400 mb-2">Environment C</h4>
-                            <p className="text-sm text-gray-700 dark:text-gray-300">
-                                Unstructured outdoor area with varying terrain and lighting conditions
+                                WebSocket streaming latency measured between local microphone input and received ElevenLabs synthesized speech on standard networks.
                             </p>
                         </div>
                     </div>
@@ -53,54 +46,25 @@ export default function ResultsPage() {
                             <thead className="bg-blue-900 text-white">
                                 <tr>
                                     <th className="px-6 py-3 text-left text-sm font-semibold">Metric</th>
-                                    <th className="px-6 py-3 text-center text-sm font-semibold">Environment A</th>
-                                    <th className="px-6 py-3 text-center text-sm font-semibold">Environment B</th>
-                                    <th className="px-6 py-3 text-center text-sm font-semibold">Environment C</th>
-                                    <th className="px-6 py-3 text-center text-sm font-semibold">Average</th>
+                                    <th className="px-6 py-3 text-center text-sm font-semibold">Measured Value</th>
+                                    <th className="px-6 py-3 text-center text-sm font-semibold">Threshold / Baseline</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200 dark:divide-slate-700">
                                 <tr className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                                    <td className="px-6 py-4 text-sm font-medium">Navigation Success Rate</td>
-                                    <td className="px-6 py-4 text-sm text-center">98.5%</td>
-                                    <td className="px-6 py-4 text-sm text-center">94.2%</td>
-                                    <td className="px-6 py-4 text-sm text-center">89.7%</td>
-                                    <td className="px-6 py-4 text-sm text-center font-bold text-green-600">94.1%</td>
+                                    <td className="px-6 py-4 text-sm font-medium">Gesture Recognition Accuracy (FOMO)</td>
+                                    <td className="px-6 py-4 text-sm text-center font-bold text-green-600">92.0%</td>
+                                    <td className="px-6 py-4 text-sm text-center">85.0% (Target)</td>
                                 </tr>
                                 <tr className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                                    <td className="px-6 py-4 text-sm font-medium">Path Optimality (%)</td>
-                                    <td className="px-6 py-4 text-sm text-center">96.3%</td>
-                                    <td className="px-6 py-4 text-sm text-center">91.8%</td>
-                                    <td className="px-6 py-4 text-sm text-center">87.5%</td>
-                                    <td className="px-6 py-4 text-sm text-center font-bold text-green-600">91.9%</td>
+                                    <td className="px-6 py-4 text-sm font-medium">Conversational End-to-End Latency</td>
+                                    <td className="px-6 py-4 text-sm text-center font-bold text-green-600">&lt; 1.4s</td>
+                                    <td className="px-6 py-4 text-sm text-center">2.0s - 3.0s (Typical Cloud)</td>
                                 </tr>
                                 <tr className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                                    <td className="px-6 py-4 text-sm font-medium">Localization Accuracy (cm)</td>
-                                    <td className="px-6 py-4 text-sm text-center">±3.2</td>
-                                    <td className="px-6 py-4 text-sm text-center">±5.8</td>
-                                    <td className="px-6 py-4 text-sm text-center">±8.4</td>
-                                    <td className="px-6 py-4 text-sm text-center font-bold text-green-600">±5.8</td>
-                                </tr>
-                                <tr className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                                    <td className="px-6 py-4 text-sm font-medium">Obstacle Detection Rate</td>
-                                    <td className="px-6 py-4 text-sm text-center">99.1%</td>
-                                    <td className="px-6 py-4 text-sm text-center">97.3%</td>
-                                    <td className="px-6 py-4 text-sm text-center">95.2%</td>
-                                    <td className="px-6 py-4 text-sm text-center font-bold text-green-600">97.2%</td>
-                                </tr>
-                                <tr className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                                    <td className="px-6 py-4 text-sm font-medium">Avg. Computation Time (ms)</td>
-                                    <td className="px-6 py-4 text-sm text-center">45</td>
-                                    <td className="px-6 py-4 text-sm text-center">62</td>
-                                    <td className="px-6 py-4 text-sm text-center">78</td>
-                                    <td className="px-6 py-4 text-sm text-center font-bold text-blue-600">62</td>
-                                </tr>
-                                <tr className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                                    <td className="px-6 py-4 text-sm font-medium">Battery Life (hours)</td>
-                                    <td className="px-6 py-4 text-sm text-center">4.2</td>
-                                    <td className="px-6 py-4 text-sm text-center">3.8</td>
-                                    <td className="px-6 py-4 text-sm text-center">3.5</td>
-                                    <td className="px-6 py-4 text-sm text-center font-bold text-blue-600">3.8</td>
+                                    <td className="px-6 py-4 text-sm font-medium">Procedural Animation Memory Usage</td>
+                                    <td className="px-6 py-4 text-sm text-center font-bold text-blue-600">Minor Footprint</td>
+                                    <td className="px-6 py-4 text-sm text-center">High (Traditional Bitmap Swapping)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -114,31 +78,24 @@ export default function ResultsPage() {
                     </h2>
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        Navigation Accuracy
+                        Perception and Response Accuracy
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        Our system achieved an average navigation success rate of 94.1% across all test environments.
-                        The highest performance was observed in structured environment (98.5%), while the challenging
-                        outdoor setting yielded 89.7% success rate. This demonstrates robust performance adaptability
-                        to varying operational conditions.
+                        Our Edge Impulse FOMO vision model consistently achieved a gesture recognition accuracy of 92%, successfully detecting specific actions necessary for human-robot interaction within immediate conversational ranges without suffering from bandwidth constraints. 
                     </p>
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                        Real-Time Performance
+                        Conversational Streaming Efficacy
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        Average computation time of 62ms per control cycle enables real-time operation at 16Hz,
-                        meeting the system's requirement for responsive navigation. The Raspberry Pi 4 handles
-                        sensor fusion, SLAM, and path planning within computational constraints.
+                        By bypassing a local heavy NLP layer and directly routing microphone audio to ElevenLabs via WebSockets, the total turnaround time from utterance end to robot response initiation hovered reliably under 1.4 seconds. 
                     </p>
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
                         Comparison with Baseline
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300">
-                        Compared to traditional grid-based path planning without adaptive control, our hybrid
-                        approach shows 23% improvement in navigation success rate and 18% reduction in average
-                        path length in dynamic environments.
+                        Compared to entirely cloud-dependent systems which suffer from catastrophic failure in local safety situations, or purely edge-bound systems that cannot sustain natural conversation, our hybrid partitioned approach achieves superior safety and "Persona Effect" realism.
                     </p>
                 </Card>
 
@@ -152,20 +109,17 @@ export default function ResultsPage() {
                         <div>
                             <h4 className="font-semibold text-green-700 dark:text-green-400 mb-2">✓ Strengths</h4>
                             <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Robust obstacle detection and avoidance in cluttered environments</li>
-                                <li>Smooth trajectory execution with minimal oscillations</li>
-                                <li>Reliable localization even with partial sensor occlusion</li>
-                                <li>Energy-efficient operation extending practical runtime</li>
+                                <li><strong>Masking Latency:</strong> Procedural eye movements and "thinking" animations successfully mask the 1.4s cloud latency, making interaction feel instantaneous and natural.</li>
+                                <li><strong>Hardware Autonomy:</strong> The VL53L0X Time-of-Flight sensor securely circumvents issues caused by different desk materials (glossy/black), preventing falls.</li>
+                                <li><strong>Edge Privacy:</strong> Processing visual gesture data completely locally limits unnecessary video streaming, promoting higher data privacy.</li>
                             </ul>
                         </div>
 
                         <div>
                             <h4 className="font-semibold text-orange-700 dark:text-orange-400 mb-2">⚠ Limitations</h4>
                             <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Performance degradation in extreme lighting conditions (very dark or bright sunlight)</li>
-                                <li>Localization drift accumulates in large, feature-poor environments</li>
-                                <li>Communication latency occasionally affects real-time obstacle response</li>
-                                <li>System requires manual recalibration after hardware maintenance</li>
+                                <li><strong>Lighting Sensitivity:</strong> The raw visual perception degrades somewhat in extreme backlit conditions (sunlight streaming behind the user).</li>
+                                <li><strong>Lack of Spatial Memory:</strong> Currently, the safety mechanisms are reactive instead of utilizing full Simultaneous Localization and Mapping (SLAM).</li>
                             </ul>
                         </div>
                     </div>

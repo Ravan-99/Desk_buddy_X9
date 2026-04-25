@@ -111,11 +111,11 @@ export default function LandingPage() {
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-xl">⚙️</div>
                 <div>
                   <h3 className="text-lg font-bold text-white">Current Status</h3>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Week 8 — Active</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Project Completion</span>
                 </div>
               </div>
               <p className="text-gray-300 text-sm leading-relaxed">
-                Currently in the <span className="text-cyan-400 font-semibold">physical hardware assembly and AI integration phase</span>. The ESP32-S3 dual-board architecture is wired and field-tested. Next: integrating the US-100 ultrasonic sensor and voice interaction module.
+                Currently in the <span className="text-cyan-400 font-semibold">Manuscript Preparation phase</span>. The ESP32-S3 dual-board architecture is successfully integrated and tested. The final research paper is prepared for submission.
               </p>
               <Link
                 href="/weekly-updates"
@@ -123,6 +123,35 @@ export default function LandingPage() {
               >
                 View Weekly Updates →
               </Link>
+            </div>
+
+            {/* Research Papers Downloads */}
+            <div className="rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors p-6 md:col-span-2">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center text-xl">📄</div>
+                <h3 className="text-lg font-bold text-white">Download Research Papers</h3>
+              </div>
+              <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                You can download or view the complete research manuscripts outlining the system architecture, perception methodologies, and user studies.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a 
+                  href="/papers/Research-Project-Robotics.pdf" 
+                  target="_blank"
+                  className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-900/40 hover:bg-blue-800/60 text-blue-300 border border-blue-800/50 rounded-lg text-sm transition-colors"
+                >
+                  <span>IEEE Format PDF</span>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                </a>
+                <a 
+                  href="/papers/Springer-Format_Research-Project_Robotics.pdf" 
+                  target="_blank"
+                  className="flex items-center justify-center gap-2 px-4 py-2 bg-purple-900/40 hover:bg-purple-800/60 text-purple-300 border border-purple-800/50 rounded-lg text-sm transition-colors"
+                >
+                  <span>Springer Format PDF</span>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
