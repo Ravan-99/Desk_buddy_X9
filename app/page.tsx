@@ -5,50 +5,58 @@ export default function LandingPage() {
   return (
     <SceneWrapper>
       {/* Overlay Content */}
-      <div className="flex flex-col items-center justify-center h-full pt-48 md:pt-64 pointer-events-auto">
-        <div className="text-center px-4">
+      <div className="relative flex flex-col items-center justify-center h-full px-4 pt-28 pb-16 pointer-events-auto">
+        <div className="text-center max-w-3xl mx-auto">
           {/* Title */}
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-2xl fade-in">
+          <h1 className="text-5xl md:text-7xl font-black text-white mb-3 drop-shadow-2xl tracking-tight fade-in">
             RoboX
           </h1>
-          <h2 className="text-2xl md:text-4xl font-light text-cyan-300 mb-8 drop-shadow-lg fade-in">
+          <h2 className="text-xl md:text-3xl font-light text-cyan-300 mb-6 drop-shadow-lg tracking-wide fade-in">
             Autonomous Desk Assistant
           </h2>
 
           {/* Description */}
-          <p className="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-10 fade-in">
+          <p className="text-base md:text-lg text-blue-100/90 max-w-2xl mx-auto mb-9 leading-relaxed fade-in">
             An AI-Based Companion Desk Robot with Computer Vision–Enhanced Multimodal Perception and Sensor-Guided Interaction for Expressive Motion and Behavior
           </p>
 
           {/* CTA Button */}
-          <Link
-            href="/methodology"
-            className="btn btn-primary text-lg px-8 py-4 inline-block shadow-2xl hover:scale-105 transition-transform fade-in"
-          >
-            Explore Project →
-          </Link>
-
-          {/* Scroll Indicator */}
-          <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <svg
-              className="w-6 h-6 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          <div className="flex items-center justify-center fade-in">
+            <Link
+              href="/prototype"
+              className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-3.5 text-base font-semibold !text-white hover:!text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] hover:shadow-[0_0_35px_rgba(6,182,212,0.65)] border border-white/20 backdrop-blur-md transition-all duration-300 hover:scale-105"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"
-              />
-            </svg>
+              <span>Explore Prototype</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
           </div>
         </div>
+
+        {/* Working Scroll-to-Overview Button */}
+        <a
+          href="#overview"
+          aria-label="Scroll to Project Overview"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex flex-col items-center gap-1.5 !text-white/75 hover:!text-cyan-300 transition-colors"
+        >
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em]">Overview</span>
+          <svg
+            className="w-5 h-5 animate-bounce"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </a>
       </div>
 
       {/* Project Overview Section — scrollable below the 3D hero */}
-      <div className="pointer-events-auto w-full bg-slate-950/90 backdrop-blur-xl border-t border-white/10 mt-0">
+      <div id="overview" className="pointer-events-auto w-full bg-slate-950/90 backdrop-blur-xl border-t border-white/10 mt-0 scroll-mt-4">
         <div className="max-w-5xl mx-auto px-6 py-16">
           <h2 className="text-3xl md:text-4xl font-black text-white mb-2 text-center">
             Project <span className="text-cyan-400">Overview</span>
