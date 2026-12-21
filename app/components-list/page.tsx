@@ -46,9 +46,6 @@ export default function ComponentsListPage() {
         document.body.removeChild(link);
     };
 
-    // Grouping components by category
-    const categories = Array.from(new Set(components.map(c => c.category)));
-
     return (
         <>
             <PageHeader
@@ -168,7 +165,7 @@ export default function ComponentsListPage() {
                                                             alt={item.name}
                                                             className="w-full h-full object-cover"
                                                             onError={(e) => {
-                                                                (e.target as HTMLImageElement).src = "https://via.placeholder.com/40?text=Module";
+                                                                (e.target as HTMLImageElement).style.display = 'none';
                                                             }}
                                                         />
                                                     </div>

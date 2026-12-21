@@ -3,7 +3,7 @@
 import { BarChart as RechartsBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 interface BarChartProps {
-    data: any[];
+    data: Record<string, string | number>[];
     xKey: string;
     yKey: string;
     title?: string;

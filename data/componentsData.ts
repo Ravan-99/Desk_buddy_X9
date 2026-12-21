@@ -145,7 +145,7 @@ export const componentsData: Component[] = [
         category: "Mechanical Structure",
         name: "SMARS 3D Printed Chassis & Track Kit",
         model: "SMARS v1",
-        function: "Modulal structural frame and locomotion assembly.",
+        function: "Modular structural frame and locomotion assembly.",
         quantity: 1,
         unitPrice: 1500,
         image: "/images/components/SMARS 3D.png"

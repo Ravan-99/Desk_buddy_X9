@@ -16,7 +16,7 @@ export default function ResultsPage() {
                         Experimental Setup
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        We conducted comprehensive testing to evaluate our distributed edge-cloud architecture, focusing on the "Resource-Perception Paradox" and user perception in desk-based environments:
+                        We conducted comprehensive testing to evaluate our distributed edge-cloud architecture, focusing on the &ldquo;Resource-Perception Paradox&rdquo; and user perception in desk-based environments:
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-4">
@@ -95,7 +95,7 @@ export default function ResultsPage() {
                         Comparison with Baseline
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300">
-                        Compared to entirely cloud-dependent systems which suffer from catastrophic failure in local safety situations, or purely edge-bound systems that cannot sustain natural conversation, our hybrid partitioned approach achieves superior safety and "Persona Effect" realism.
+                        Compared to entirely cloud-dependent systems which suffer from catastrophic failure in local safety situations, or purely edge-bound systems that cannot sustain natural conversation, our hybrid partitioned approach achieves superior safety and &ldquo;Persona Effect&rdquo; realism.
                     </p>
                 </Card>
 
@@ -109,7 +109,7 @@ export default function ResultsPage() {
                         <div>
                             <h4 className="font-semibold text-green-700 dark:text-green-400 mb-2">✓ Strengths</h4>
                             <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Masking Latency:</strong> Procedural eye movements and "thinking" animations successfully mask the 1.4s cloud latency, making interaction feel instantaneous and natural.</li>
+                                <li><strong>Masking Latency:</strong> Procedural eye movements and &ldquo;thinking&rdquo; animations successfully mask the 1.4s cloud latency, making interaction feel instantaneous and natural.</li>
                                 <li><strong>Hardware Autonomy:</strong> The VL53L0X Time-of-Flight sensor securely circumvents issues caused by different desk materials (glossy/black), preventing falls.</li>
                                 <li><strong>Edge Privacy:</strong> Processing visual gesture data completely locally limits unnecessary video streaming, promoting higher data privacy.</li>
                             </ul>

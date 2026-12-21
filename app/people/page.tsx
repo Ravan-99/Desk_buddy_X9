@@ -1,6 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
 import ProfileCard from "@/components/ui/ProfileCard";
-import Card from "@/components/ui/Card";
 import { supervisor, teamMembers } from "@/data/teamMembers";
 import Image from "next/image";
 
@@ -55,7 +54,7 @@ export default function PeoplePage() {
                                 </div>
 
                                 <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed mb-8 italic">
-                                    "{supervisor.bio}"
+                                    &ldquo;{supervisor.bio}&rdquo;
                                 </p>
 
                                 <div className="space-y-6">
@@ -111,7 +110,7 @@ export default function PeoplePage() {
                         <div className="h-[1px] w-12 bg-blue-600 dark:bg-cyan-500"></div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div className="max-w-sm mx-auto">
                         {teamMembers.map((member) => (
                             <ProfileCard
                                 key={member.id}

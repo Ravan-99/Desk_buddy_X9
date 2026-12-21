@@ -53,7 +53,7 @@ export default function ProfileCard({
                         {role}
                     </p>
                     <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4 italic line-clamp-3">
-                        "{contribution}"
+                        &ldquo;{contribution}&rdquo;
                     </p>
 
                     {/* Footer / Social Integration */}

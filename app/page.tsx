@@ -22,7 +22,7 @@ export default function LandingPage() {
 
           {/* CTA Button */}
           <Link
-            href="/home"
+            href="/methodology"
             className="btn btn-primary text-lg px-8 py-4 inline-block shadow-2xl hover:scale-105 transition-transform fade-in"
           >
             Explore Project →

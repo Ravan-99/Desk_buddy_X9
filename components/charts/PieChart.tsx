@@ -3,7 +3,7 @@
 import { PieChart as RechartsPieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 interface PieChartProps {
-    data: any[];
+    data: Record<string, string | number>[];
     dataKey: string;
     nameKey: string;
     title?: string;

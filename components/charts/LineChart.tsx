@@ -3,7 +3,7 @@
 import { LineChart as RechartsLineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 interface LineChartProps {
-    data: any[];
+    data: Record<string, string | number>[];
     xKey: string;
     lines: { key: string; name: string; color: string }[];
     title?: string;

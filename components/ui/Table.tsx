@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { ReactNode } from "react";
 
 interface TableColumn {
     key: string;
@@ -9,7 +9,7 @@ interface TableColumn {
 
 interface TableProps {
     columns: TableColumn[];
-    data: any[];
+    data: Record<string, ReactNode>[];
     className?: string;
 }
 

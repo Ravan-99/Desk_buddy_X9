@@ -25,7 +25,7 @@ export default function MethodologyPage() {
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Sensors & Safety Array</h3>
                     <ul className="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300 mb-4">
-                        <li><strong>VL53L0X (I2C):</strong> Time-of-Flight sensor serving as the primary "Cliff Detector" for absolute spatial safety over any desk texture.</li>
+                        <li><strong>VL53L0X (I2C):</strong> Time-of-Flight sensor serving as the primary &ldquo;Cliff Detector&rdquo; for absolute spatial safety over any desk texture.</li>
                         <li><strong>US-100 (UART):</strong> Ultrasonic sensor for obstacle detection, freeing up CPU cycles with UART protocol.</li>
                         <li><strong>TTP223B:</strong> Tactile feedback sensors integrated into the chassis for touch-reactive behaviors.</li>
                     </ul>
@@ -55,7 +55,7 @@ export default function MethodologyPage() {
                         </div>
                         <div className="p-4 border-l-4 border-cyan-600 bg-cyan-50 dark:bg-slate-700">
                             <h4 className="font-bold mb-2">2. Conversational Voice AI</h4>
-                            <p className="text-sm">High-speed WebSocket streams connect the robot's microphone to ElevenLabs for natural, low-latency, and emotionally modulated speech synthesis.</p>
+                            <p className="text-sm">High-speed WebSocket streams connect the robot&apos;s microphone to ElevenLabs for natural, low-latency, and emotionally modulated speech synthesis.</p>
                         </div>
                         <div className="p-4 border-l-4 border-blue-900 bg-blue-50 dark:bg-slate-700">
                             <h4 className="font-bold mb-2">3. Procedural Expression</h4>
@@ -78,7 +78,7 @@ export default function MethodologyPage() {
                         FreeRTOS Task Partitioning
                     </h3>
                     <p className="text-gray-700 dark:text-gray-300 mb-4">
-                        To manage the "Resource-Perception Paradox", we utilize FreeRTOS to dedicate primary cores to audio WebSockets, while safety tasks—such as UART US-100 range gathering and I2C VL53L0X cliff-edge detection—run asynchronously.
+                        To manage the &ldquo;Resource-Perception Paradox&rdquo;, we utilize FreeRTOS to dedicate primary cores to audio WebSockets, while safety tasks—such as UART US-100 range gathering and I2C VL53L0X cliff-edge detection—run asynchronously.
                     </p>
 
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">

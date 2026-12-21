@@ -65,10 +65,16 @@ export default function Header() {
         setActiveDropdown(activeDropdown === label ? null : label);
     };
 
-    const isLinkActive = (item: any) => {
+    interface NavItem {
+        href?: string;
+        label: string;
+        children?: { href: string; label: string }[];
+    }
+
+    const isLinkActive = (item: NavItem) => {
         if (item.href === pathname) return true;
         if (item.children) {
-            return item.children.some((child: any) => pathname === child.href);
+            return item.children.some((child) => pathname === child.href);
         }
         return false;
     };
